@@ -18,7 +18,12 @@ const sequelize = new Sequelize(
         await sequelize.authenticate();
         console.log("MySQL Database connected successfully");
     } catch(error) {
-        console.error("Database connection failed", error.message);
+        console.error("Database connection failed:", error.message || error.name);
+        if (error.parent?.code) {
+            console.error("Details:", error.parent.code);
+        } else if (!error.message) {
+            console.error(error);
+        }
         process.exit(1);
     }
  };
